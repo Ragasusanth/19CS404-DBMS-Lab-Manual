@@ -105,170 +105,289 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Question: Create a table named STUDENT with Roll_No, Name, Age and Department.
+```
+Insert the following products into the Products table:
+
+Name        Category     Price       Stock
+----------  -----------  ----------  ----------
+Smartphone  Electronics  800         150
+Headphones  Accessories  200         300
+```
 
 ```sql
-CREATE TABLE STUDENT (
-    Roll_No NUMBER PRIMARY KEY,
-    Name VARCHAR2(20),
-    Age NUMBER,
-    Department VARCHAR2(20)
-);
+insert into Products(Name,Category,Price,Stock)
+Values ('Smartphone', 'Electronics','800','150');
+insert into Products(Name,Category,Price,Stock)
+Values('Headphones','Accessories','200','300');
 ```
 
 **Output:**
 
-<img width="947" height="251" alt="image" src="https://github.com/user-attachments/assets/d5ba1482-40a9-42ba-9419-e104374d63c4" />
+<img width="955" height="210" alt="image" src="https://github.com/user-attachments/assets/ee607457-d8ff-41fd-8d81-bcbfc4f5bb63" />
 
 **Question 2**
 ---
---Question 2: Add an Address column to the STUDENT table.
-
-```sql
-ALTER TABLE STUDENT
-ADD Address VARCHAR2(30);
-
-DESC STUDENT;
 ```
+Insert a product with ProductID 104, Name Tablet, and Category Electronics into the Products table, where Price and Stock should use default values.
 
+For example:
+
+Test	Result
+SELECT ProductID, Name, Category, Price, Stock 
+FROM Products 
+WHERE ProductID = 104;
+ProductID   Name        Category     Price       Stock
+----------  ----------  -----------  ----------  ----------
+104         Tablet      Electronics  100         50
+```
+```sql
+INSERT INTO Products (ProductID, Name, Category)  
+VALUES (104, 'Tablet', 'Electronics');```
+```
 **Output:**
 
-<img width="946" height="266" alt="image" src="https://github.com/user-attachments/assets/5743eb8c-1402-4fda-aed3-ae5ad95256cd" />
+<img width="1002" height="120" alt="image" src="https://github.com/user-attachments/assets/c66920e2-280c-4360-a98b-7760acfd576e" />
 
 **Question 3**
 ---
--- Question 3: Change the size of the Name column to 40.
+```
+Create a new table named item with the following specifications and constraints:
+item_id as TEXT and as primary key.
+item_desc as TEXT.
+rate as INTEGER.
+icom_id as TEXT with a length of 4.
+icom_id is a foreign key referencing com_id in the company table.
+The foreign key should set NULL on updates and deletes.
+item_desc and rate should not accept NULL.
+For example:
 
+Test	Result
+INSERT INTO item VALUES("ITM5","Charlie Gold",700,"COM4");
+UPDATE company SET com_id='COM5' WHERE com_id='COM4';
+SELECT * FROM item;
+item_id     item_desc     rate        icom_id
+----------  ------------  ----------  ----------
+ITM5        Charlie Gold  700
+```
 ```sql
-ALTER TABLE STUDENT
-MODIFY Name VARCHAR2(40);
-
-DESC STUDENT;
+CREATE TABLE item(item_id TEXT PRIMARY KEY,item_desc TEXT NOT NULL,rate INTEGER NOT NULL,icom_id TEXT CHECK(length(icom_id)=4),FOREIGN KEY (icom_id) REFERENCES company(com_id)ON UPDATE SET NULL ON DELETE SET NULL);
 ```
 
 **Output:**
 
-<img width="487" height="79" alt="image" src="https://github.com/user-attachments/assets/20fd8727-1896-4ff5-87ec-58afb8f215cb" />
+<img width="942" height="191" alt="image" src="https://github.com/user-attachments/assets/eb5e6dd0-2414-4079-beed-48bce13645ff" />
 
 **Question 4**
 ---
--- Question 4: Rename the Department column to Course.
+```
+Create a new table named item with the following specifications and constraints:
+item_id as TEXT and as primary key.
+item_desc as TEXT.
+rate as INTEGER.
+icom_id as TEXT with a length of 4.
+icom_id is a foreign key referencing com_id in the company table.
+The foreign key should cascade updates and deletes.
+item_desc and rate should not accept NULL.
+For example:
 
+Test	Result
+INSERT INTO item VALUES("ITM5","Charlie Gold",700,"COM4");
+UPDATE company SET com_id='COM5' WHERE com_id='COM4';
+SELECT * FROM item;
+item_id     item_desc     rate        icom_id
+----------  ------------  ----------  ----------
+ITM5        Charlie Gold  700         COM5
+```
 ```sql
--- ALTER TABLE STUDENT
-RENAME COLUMN Department TO Course;
-
-DESC STUDENT;
+CREATE TABLE item (
+    item_id TEXT PRIMARY KEY,
+    item_desc TEXT NOT NULL,
+    rate INTEGER NOT NULL,
+    icom_id TEXT(4) CHECK (LENGTH(icom_id)=4),
+    FOREIGN KEY (icom_id) REFERENCES company(com_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+    
+);
 ```
 
 **Output:**
 
-<img width="945" height="280" alt="image" src="https://github.com/user-attachments/assets/94640b8c-1e48-4dcd-a81c-1efc63a672ae" />
+<img width="957" height="183" alt="image" src="https://github.com/user-attachments/assets/d35359c4-20cc-4770-b582-029d65b92fe0" />
 
 **Question 5**
 ---
--- Question 5: Remove the Address column from STUDENT.
+```
+Write an SQL query to add two new columns, department_id and manager_id, to the table employee with datatype of INTEGER. The manager_id column should have a default value of NULL.
+For example:
 
+Test	Result
+PRAGMA table_info(employee);
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          integer     0                       0
+1           salary      number      0                       0
+2           department  INTEGER     0                       0
+3           manager_id  INTEGER     0           NULL        0
+```
 ```sql
-ALTER TABLE STUDENT
-DROP COLUMN Address;
-
-DESC STUDENT;
+ALTER TABLE employee
+ADD COLUMN department_id INTEGER;
+ALTER TABLE employee
+ADD COLUMN manager_id INTEGER DEFAULT NULL;
 ```
 
 **Output:**
 
-<img width="943" height="299" alt="image" src="https://github.com/user-attachments/assets/cc4d7c6f-96e9-4985-a1a7-1770e8fe5091" />
+<img width="882" height="178" alt="image" src="https://github.com/user-attachments/assets/b1732abb-cd7b-4dac-b9ef-1d27d55ee02b" />
 
 **Question 6**
 ---
--- Question 6: Create an EMPLOYEE table with Employee_ID as primary key, Name as NOT NULL and Email as UNIQUE.
+```
+Write a SQL query to Add a new column State as text in the Student_details table.
 
+Sample table: Student_details
+
+ cid              name             type   notnull     dflt_value  pk
+---------------  ---------------  -----  ----------  ----------  ----------
+0                RollNo           int    0                       1
+1                Name             VARCH  1                       0
+2                Gender           TEXT   1                       0
+3                Subject          VARCH  0                       0
+4                MARKS            INT (  0                       0
+For example:
+
+Test	Result
+pragma table_info('Student_details');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           RollNo      int         0                       1
+1           Name        VARCHAR(10  1                       0
+2           Gender      TEXT        1                       0
+3           Subject     VARCHAR(30  0                       0
+4           MARKS       INT (3)     0                       0
+5           State       TEXT        0                       0
+```
 ```sql
-CREATE TABLE EMPLOYEE (
-    Employee_ID NUMBER PRIMARY KEY,
-    Name VARCHAR2(30) NOT NULL,
-    Email VARCHAR2(40) UNIQUE
-);
+ALTER TABLE Student_details ADD State TEXT;
 ```
 
 **Output:**
 
-<img width="946" height="294" alt="image" src="https://github.com/user-attachments/assets/27d45451-7a8e-44ac-ba80-1c168f30c54e" />
+<img width="957" height="175" alt="image" src="https://github.com/user-attachments/assets/c5adfb64-ff94-49ba-875a-ef9ee88c265c" />
 
 **Question 7**
 ---
--- Question: Create a PRODUCT table where price must be greater than 0.
+```
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
+For example:
 
+Test	Result
+INSERT INTO jobs (job_id, job_title, min_salary, max_salary) VALUES (1, 'Software Engineer', 9000, 15000);
+SELECT * FROM jobs;
+job_id      job_title          min_salary  max_salary
+----------  -----------------  ----------  ----------
+1           Software Engineer  9000        15000
+```
 ```sql
-CREATE TABLE PRODUCT (
-    Product_ID NUMBER PRIMARY KEY,
-    Product_Name VARCHAR2(30),
-    Price NUMBER CHECK (Price > 0)
+CREATE TABLE jobs(
+job_id int PRIMARY KEY,
+job_title varchar(225) default'',
+min_salary int default 8000,
+max_salary int default null
 );
 ```
 
 **Output:**
 
-<img width="937" height="360" alt="image" src="https://github.com/user-attachments/assets/2287868a-c3f9-44f7-95ab-bf8577209757" />
+<img width="818" height="117" alt="image" src="https://github.com/user-attachments/assets/db47048e-39fc-4436-b749-4b1bacc9f7f9" />
 
 **Question 8**
 ---
--- Question 8: Create a CUSTOMER table with City having a default value of Chennai.
+```
+Create a table named Department with the following constraints:
+DepartmentID as INTEGER should be the primary key.
+DepartmentName as TEXT should be unique and not NULL.
+Location as TEXT.
+For example:
 
+Test	Result
+INSERT INTO Department (DepartmentID, DepartmentName, Location) VALUES (1, 'Human Resources', 'New York');
+select * from Department;
+DepartmentID  DepartmentName   Location
+------------  ---------------  ----------
+1             Human Resources  New York
+```
 ```sql
-CREATE TABLE CUSTOMER (
-    Customer_ID NUMBER PRIMARY KEY,
-    Name VARCHAR2(30),
-    City VARCHAR2(20) DEFAULT 'Chennai'
+CREATE TABLE Department(
+DepartmentID INTEGER PRIMARY KEY,
+DepartmentName TEXT UNIQUE NOT NULL,
+Location TEXT
 );
-
-INSERT INTO CUSTOMER (Customer_ID, Name)
-VALUES (1, 'Arun');
-
-SELECT * FROM CUSTOMER;
 ```
 
 **Output:**
 
-<img width="932" height="202" alt="image" src="https://github.com/user-attachments/assets/f9a660fa-c494-4e11-8697-c678f7e63a27" />
+<img width="953" height="97" alt="image" src="https://github.com/user-attachments/assets/4a3e5ec9-45cd-4e46-8ae0-de3aeb8240e7" />
 
 **Question 9**
 ---
--- Question 9: Create DEPARTMENT and STAFF tables with Department_ID as a foreign key.
+```
+Create a table named Tasks with the following columns:
 
+TaskID as INTEGER
+TaskName as TEXT
+DueDate as DATE
+For example:
+
+Test	Result
+pragma table_info('Tasks');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           TaskID      INTEGER     0                       0
+1           TaskName    TEXT        0                       0
+2           DueDate     DATE        0                       0
+```
 ```sql
-CREATE TABLE DEPARTMENT (
-    Dept_ID NUMBER PRIMARY KEY,
-    Dept_Name VARCHAR2(30)
-);
-
-CREATE TABLE STAFF (
-    Staff_ID NUMBER PRIMARY KEY,
-    Staff_Name VARCHAR2(30),
-    Dept_ID NUMBER,
-    FOREIGN KEY (Dept_ID)
-    REFERENCES DEPARTMENT(Dept_ID)
-);
+CREATE TABLE Tasks(TaskID INTEGER,TaskName TEXT,DueDate DATE);
 ```
 
 **Output:**
 
-<img width="486" height="164" alt="image" src="https://github.com/user-attachments/assets/75503ec0-e62f-4025-a296-7e2e9470a3b3" />
+<img width="965" height="173" alt="image" src="https://github.com/user-attachments/assets/b35aedf4-c0d8-473f-b6b3-c979ebdf5654" />
 
 **Question 10**
 ---
--- Question 10: Rename CUSTOMER table to CLIENT and then drop it.
+```
+Insert all students from Archived_students table into the Student_details table.
 
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           RollNo      INT           0                       1
+1           Name        VARCHAR(100)  0                       0
+2           Gender      VARCHAR(10)   0                       0
+3           Subject     VARCHAR(50)   0                       0
+4           MARKS       INT           0                       0
+For example:
+
+Test	Result
+select * from student_details;
+RollNo      Name           Gender      Subject     MARKS
+----------  -------------  ----------  ----------  ----------
+1           Alice Johnson  Female      Math        85
+2           Bob Smith      Male        Science     90
+3           Charlie Brown  Male        English     78
+
+```
 ```sql
-RENAME CUSTOMER TO CLIENT;
-
-DROP TABLE CLIENT;
+INSERT INTO Student_details
+SELECT *
+FROM Archived_students
 ```
 
 **Output:**
 
-<img width="473" height="233" alt="image" src="https://github.com/user-attachments/assets/e9023890-0950-4e13-8a29-2286a839ba24" />
+<img width="812" height="130" alt="image" src="https://github.com/user-attachments/assets/7a34de00-2f64-4f68-94c2-25e6b53d097a" />
 
 
 ## RESULT
